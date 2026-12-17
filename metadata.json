@@ -1,0 +1,6 @@
+{
+  "name": "ช่อแฮ Connect",
+  "description": "เว็บไกด์ท่องเที่ยวแนะนำที่เที่ยว ที่กิน คาเฟ่ และแผนเที่ยว 1 วันในตำบลช่อแฮ จังหวัดแพร่",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

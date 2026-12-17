@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Prompt", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-canvas: #faf8f4;
+  --color-surface: #f2eee6;
+  --color-ink: #1a1816;
+  --color-ink-muted: #5c5750;
+  --color-gold: #a16207;
+  --color-gold-bright: #ca8a04;
+  --color-indigo-lanna: #1b365d;
+  --color-hairline: #e4ded3;
+}
+
+@layer base {
+  html {
+    font-family: "Prompt", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    background-color: #faf8f4;
+    color: #1a1816;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Opening Splash Curtain Animations (compositor-only: transform & opacity) */
+@keyframes splashFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashLineDraw {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes splashCurtainLift {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100%);
+    opacity: 0.96;
+  }
+}
+
+/* Hero subtle Ken Burns ambient motion */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(-0.6%, -0.4%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+/* Marquee ribbon */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Stamp / Seal pop */
+@keyframes stampPop {
+  0% {
+    opacity: 0.6;
+    transform: scale(1.25) rotate(-12deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+/* Card / Section entrance */
+@keyframes revealSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-splash-fade {
+  animation: splashFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-splash-line {
+  transform-origin: left center;
+  animation: splashLineDraw 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+.animate-curtain-lift {
+  animation: splashCurtainLift 0.8s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 22s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.animate-stamp-pop {
+  animation: stampPop 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-reveal {
+  animation: revealSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Scroll reveal utility */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-splash-fade,
+  .animate-splash-line,
+  .animate-curtain-lift,
+  .animate-ken-burns,
+  .animate-marquee,
+  .animate-stamp-pop,
+  .animate-reveal {
+    animation: none !important;
+  }
+
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
